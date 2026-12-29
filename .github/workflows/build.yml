@@ -15,9 +15,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - run: gradle build --stacktrace
+      - run: unzip -o "$(ls *source*.zip | head -n 1)" -d project
+      - run: gradle -p project build --stacktrace
+      - run: unzip -l project/build/libs/auto-clutch-fabric-0.2.0+1.21.11.jar | grep AutoClutchClient.class
       - uses: actions/upload-artifact@v4
         with:
           name: auto-clutch-jar
-          path: build/libs/*.jar
+          path: project/build/libs/*.jar
           if-no-files-found: error
